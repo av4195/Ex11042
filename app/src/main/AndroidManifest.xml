@@ -12,6 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Ex11042">
         <activity
+            android:name=".view"
+            android:exported="false" />
+        <activity
+            android:name=".createExpenc"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>

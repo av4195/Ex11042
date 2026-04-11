@@ -13,11 +13,22 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+/**
+ * @author Adi Waizman
+ * @version 1.0
+ * @since 11/04/2026
+ * <p>
+ * this class is the main activity of a monthly expenses app
+ */
 public class MainActivity extends AppCompatActivity {
 
     SQLiteDatabase db;
     helperDB hlp;
 
+    /**
+     * called when the activity is first created
+     * @param savedInstanceState if the activity is being re-initialized after previously being shut down
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -35,12 +46,22 @@ public class MainActivity extends AppCompatActivity {
         db.close();
     }
 
+    /**
+     * inflate the menu; this adds items to the action bar if it is present.
+     * @param menu the options menu in which you place your items.
+     * @return true for the menu to be displayed
+     */
     @Override
     public boolean onCreateOptionsMenu(Menu menu){
         getMenuInflater().inflate(R.menu.menu, menu);
         return super.onCreateOptionsMenu(menu);
     }
 
+    /**
+     * this hook is called whenever an item in your options menu is selected.
+     * @param item the menu item that was selected.
+     * @return boolean return false to allow normal menu processing to proceed, true to consume it here.
+     */
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item){
         String title = item.getTitle().toString();

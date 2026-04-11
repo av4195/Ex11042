@@ -22,6 +22,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ *
+ * <p>
+ * This activity displays all expenses in a list and allows deleting and editing them.
+ */
 public class view extends AppCompatActivity {
 
     RecyclerView rvExpenses;
@@ -30,6 +35,10 @@ public class view extends AppCompatActivity {
     helperDB hlp;
     SQLiteDatabase db;
 
+    /**
+     * Called when the activity is first created.
+     * @param savedInstanceState If the activity is being re-initialized.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -47,12 +56,18 @@ public class view extends AppCompatActivity {
         hlp = new helperDB(this);
     }
 
+    /**
+     * Refresh the list when the activity is resumed.
+     */
     @Override
     protected void onResume() {
         super.onResume();
         refreshList();
     }
 
+    /**
+     * Reads all expenses from the database and updates the RecyclerView.
+     */
     private void refreshList() {
         expenseList = getAllExpenses();
         adapter = new ExpenseAdapter(expenseList);
@@ -65,6 +80,10 @@ public class view extends AppCompatActivity {
         rvExpenses.setAdapter(adapter);
     }
 
+    /**
+     * Shows a dialog to choose between editing and deleting an expense.
+     * @param position The position of the item in the list.
+     */
     private void showEditDeleteDialog(int position) {
         expenc selectedExpense = expenseList.get(position);
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
@@ -96,6 +115,11 @@ public class view extends AppCompatActivity {
         builder.show();
     }
 
+    /**
+     * Deletes an expense from the database and updates the list.
+     * @param id The database ID of the expense.
+     * @param position The position in the adapter.
+     */
     private void deleteExpense(int id, int position) {
         db = hlp.getWritableDatabase();
         int rowsDeleted = db.delete(expenc.TABLE_NAME, expenc.EXPENSE_ID + "=?", new String[]{String.valueOf(id)});
@@ -110,6 +134,10 @@ public class view extends AppCompatActivity {
         }
     }
 
+    /**
+     * Queries the database for all records in the expenses table.
+     * @return A list of expense objects.
+     */
     private List<expenc> getAllExpenses() {
         List<expenc> list = new ArrayList<>();
         db = hlp.getReadableDatabase();
@@ -131,12 +159,22 @@ public class view extends AppCompatActivity {
         return list;
     }
 
+    /**
+     * Inflates the menu; this adds items to the action bar if it is present.
+     * @param menu the options menu in which you place your items.
+     * @return true for the menu to be displayed.
+     */
     @Override
     public boolean onCreateOptionsMenu(Menu menu){
         getMenuInflater().inflate(R.menu.menu, menu);
         return super.onCreateOptionsMenu(menu);
     }
 
+    /**
+     * This hook is called whenever an item in your options menu is selected.
+     * @param item The menu item that was selected.
+     * @return boolean Return false to allow normal menu processing to proceed, true to consume it here.
+     */
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item){
         String title = item.getTitle().toString();

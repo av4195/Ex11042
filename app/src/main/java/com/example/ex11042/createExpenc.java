@@ -18,6 +18,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+/**
+ * <p>
+ * This activity allows the user to create a new expense or edit an existing one.
+ */
 public class createExpenc extends AppCompatActivity {
     SQLiteDatabase db;
     helperDB hlp;
@@ -26,6 +30,10 @@ public class createExpenc extends AppCompatActivity {
 
     Intent in;
 
+    /**
+     * Called when the activity is first created.
+     * @param savedInstanceState If the activity is being re-initialized.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -55,6 +63,10 @@ public class createExpenc extends AppCompatActivity {
         }
     }
 
+    /**
+     * Adds a new expense to the database or updates an existing one based on the intent extras.
+     * @param view The view that was clicked.
+     */
     public void addExpense(View view) {
         ContentValues cv = new ContentValues();
         cv.put(expenc.DESCRIPTION, etDisc.getText().toString());
@@ -76,12 +88,22 @@ public class createExpenc extends AppCompatActivity {
         finish();
     }
 
+    /**
+     * Inflates the menu; this adds items to the action bar if it is present.
+     * @param menu the options menu in which you place your items.
+     * @return true for the menu to be displayed.
+     */
     @Override
     public boolean onCreateOptionsMenu(Menu menu){
         getMenuInflater().inflate(R.menu.menu, menu);
         return super.onCreateOptionsMenu(menu);
     }
 
+    /**
+     * This hook is called whenever an item in your options menu is selected.
+     * @param item The menu item that was selected.
+     * @return boolean Return false to allow normal menu processing to proceed, true to consume it here.
+     */
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item){
         String title = item.getTitle().toString();

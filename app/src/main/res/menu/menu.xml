@@ -5,5 +5,6 @@
     <item android:title="main" />
     <item android:title="add" />
     <item android:title="view" />
+    <item android:title="search" />
     <item android:title="credits" />
 </menu>

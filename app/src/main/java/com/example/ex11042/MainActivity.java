@@ -52,6 +52,8 @@ public class MainActivity extends AppCompatActivity {
             intent = new Intent(this, createExpenc.class);
         } else if (title.equals("view")) {
             intent = new Intent(this, view.class);
+        } else if (title.equals("search")) {
+            intent = new Intent(this, SearchActivity.class);
         } else if (title.equals("credits")) {
             intent = new Intent(this, CreditsActivity.class);
         }

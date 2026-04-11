@@ -6,9 +6,12 @@ import android.content.Intent;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -126,5 +129,35 @@ public class view extends AppCompatActivity {
         cursor.close();
         db.close();
         return list;
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu){
+        getMenuInflater().inflate(R.menu.menu, menu);
+        return super.onCreateOptionsMenu(menu);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item){
+        String title = item.getTitle().toString();
+        Intent intent = null;
+
+        if (title.equals("main")) {
+            intent = new Intent(this, MainActivity.class);
+        } else if (title.equals("add")) {
+            intent = new Intent(this, createExpenc.class);
+        } else if (title.equals("view")) {
+            intent = new Intent(this, view.class);
+        } else if (title.equals("credits")) {
+            intent = new Intent(this, CreditsActivity.class);
+        }
+
+
+        if (intent != null) {
+            startActivity(intent);
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
     }
 }

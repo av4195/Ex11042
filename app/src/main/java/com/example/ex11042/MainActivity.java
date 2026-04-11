@@ -35,25 +35,12 @@ public class MainActivity extends AppCompatActivity {
         db.close();
     }
 
-    /**
-     * Inflates the menu; this adds items to the action bar if it is present.
-     *
-     * @param menu The options menu in which you place your items.
-     * @return You must return true for the menu to be displayed; if you return false it will not be shown.
-     */
     @Override
     public boolean onCreateOptionsMenu(Menu menu){
         getMenuInflater().inflate(R.menu.menu, menu);
         return super.onCreateOptionsMenu(menu);
     }
 
-    /**
-     * This hook is called whenever an item in your options menu is selected.
-     * It handles navigation between different activities of the app.
-     *
-     * @param item The menu item that was selected.
-     * @return boolean Return false to allow normal menu processing to proceed, true to consume it here.
-     */
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item){
         String title = item.getTitle().toString();
@@ -65,6 +52,8 @@ public class MainActivity extends AppCompatActivity {
             intent = new Intent(this, createExpenc.class);
         } else if (title.equals("view")) {
             intent = new Intent(this, view.class);
+        } else if (title.equals("credits")) {
+            intent = new Intent(this, CreditsActivity.class);
         }
 
 
